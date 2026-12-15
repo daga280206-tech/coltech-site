@@ -48,6 +48,8 @@ Open `officers.html`, create the event, and print or display the QR. Members sca
 ## Changing things
 - **New event on the public site:** add it to `events` in `config.js`. Events with past dates hide themselves.
 - **New board:** edit `board` in `config.js`, then run `rotateAdminKey` in Apps Script and share the new key.
+- **Board photos:** put a square photo (about 480×480, `.webp`, `.jpg` or `.png`) in `site/board/` and add `photo: "board/name.webp"` to that person in `config.js`. Without a photo, the card shows their initials.
+- **Newcomer guide:** each card in `guide` has a short summary (`es`/`en`), the paragraphs shown when it's opened (`more`), and buttons at the bottom (`links`). Each card has its own shareable link, e.g. `…/coltech-site/#guia-2` opens Housing. For anything about visas or work permission, point people to the Office of International Education (OIE).
 - **Backend code changes:** after editing `Code.gs`, go to **Deploy → Manage deployments → Edit → Version: New version**. This keeps the same URL. Or use clasp (below).
 
 ## Backend changes with clasp (optional, for whoever codes)
