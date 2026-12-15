@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Officers · COLTECH</title>
+<meta name="claude:search" content="Officer tools for a student organization: create an event and get a printable QR code for check-in, and a dashboard of membership growth, attendance per event, returning members, majors and class years. Blue, yellow and red colors.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.top h1{font-size:26px}.top h1 span{color:var(--sun)}
+main{padding:28px 0 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:20px;padding:22px}
+.panel h2{font-size:24px;margin-bottom:12px}
+form{display:grid;gap:12px}
+#qrBox{background:#fff;color:#0d1b3a;border-radius:18px;padding:22px;text-align:center;margin-top:16px}
+#qrBox h3{font-size:24px;margin-bottom:4px}
+#qr{display:inline-block;margin:14px auto}
+#qr img,#qr canvas{width:min(100%,280px)!important;height:auto!important}
+.code{font:800 28px Sora,sans-serif;letter-spacing:.12em;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}
+.kpis b{display:block;font:800 36px Sora,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .kpis b{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kpis b{color:var(--sun)}}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) 1fr 3em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars .t{height:18px;border-radius:6px;background:var(--blue)}
+.bars .t.y{background:var(--sun)}.bars .t.red{background:var(--red)}
+.months{display:flex;align-items:flex-end;gap:6px;height:160px}
+.months div{flex:1;background:var(--sun);border-radius:6px 6px 0 0;position:relative}
+.months span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}
+@media print{body *{visibility:hidden}#qrBox,#qrBox *{visibility:visible}#qrBox{position:absolute;inset:0;border:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>COL<span>TECH</span> officers</h1><form id="keyF" style="display:flex;gap:8px;align-items:center"><input id="key" type="password" placeholder="Officer key" aria-label="Officer key" style="width:200px;color:var(--ink)"><button class="btn red" style="padding:10px 16px">Unlock</button></form></div></header>
+<main class="wrap">
+  <p class="msg" id="gate"></p>
+  <div class="grid">
+    <div class="panel">
+      <h2>New event + check-in QR</h2>
+      <form id="evF">
+        <label>Event name<input name="name" required placeholder="Asado de bienvenida"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Date<input name="date" type="date" required></label><label>Location<input name="location" placeholder="Tech Green"></label></div>
+        <button class="btn">Create event</button>
+        <div class="msg" id="evMsg" role="status"></div>
+      </form>
+      <div id="qrBox" hidden>
+        <div style="font:800 18px Sora,sans-serif">COL<span style="color:var(--red)">TECH</span> · Check-in</div>
+        <h3 id="qrName"></h3><div id="qrDate" style="font-weight:600"></div>
+        <div id="qr"></div>
+        <div class="code" id="qrCode"></div>
+        <div style="font-size:13px;word-break:break-all;color:#4a5672" id="qrUrl"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap" class="noprint"><button class="btn" id="dlQR">Download PNG</button><button class="btn line" id="prQR">Print</button><button class="btn line" id="cpQR">Copy link</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Dashboard</h2>
+      <div id="dash"><p class="muted">Unlock with the officer key to load stats.</p></div>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const C=window.COLTECH||{};const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY='';try{KEY=sessionStorage.getItem('coltech-key')||''}catch(e){}
+const post=b=>fetch(C.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,key:KEY})}).then(r=>r.json());
+const checkinUrl=code=>new URL('checkin.html?e='+code,location.href).href;
+function gate(t,bad){$('#gate').className='msg '+(bad?'err':'ok');$('#gate').textContent=t}
+if(!C.scriptUrl)gate('Not connected: paste the Apps Script URL into config.js (README step 3).',true);
+$('#key').value=KEY;
+$('#keyF').addEventListener('submit',e=>{e.preventDefault();KEY=$('#key').value.trim();try{sessionStorage.setItem('coltech-key',KEY)}catch(e){}load()});
+function showQR(ev){const url=checkinUrl(ev.code);$('#qrBox').hidden=false;$('#qrName').textContent=ev.name;$('#qrDate').textContent=[ev.date,ev.location].filter(Boolean).join(' · ');$('#qrCode').textContent=ev.code;$('#qrUrl').textContent=url;
+  $('#qr').innerHTML='';if(window.QRCode)new QRCode($('#qr'),{text:url,width:560,height:560,correctLevel:QRCode.CorrectLevel.M});else $('#qr').textContent='QR library failed to load; share the link instead.';$('#qrBox').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('#evF').addEventListener('submit',async e=>{e.preventDefault();const F=e.target,M=$('#evMsg');if(!C.scriptUrl)return;M.className='msg';M.textContent='Creating…';
+  try{const j=await post({action:'createEvent',name:F.name.value,date:F.date.value,location:F.location.value});
+    if(j.ok){M.className='msg ok';M.textContent='Created. Code '+j.code;showQR({...j,location:F.location.value});F.reset();load()}else{M.className='msg err';M.textContent=j.error==='bad_key'?'Wrong officer key.':'Could not create: '+j.error}}catch(err){M.className='msg err';M.textContent='Network error.'}});
+$('#dlQR').addEventListener('click',()=>{const c=$('#qr canvas');if(!c)return;const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='coltech-checkin-'+$('#qrCode').textContent+'.png';a.click()});
+$('#prQR').addEventListener('click',()=>window.print());
+$('#cpQR').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qrUrl').textContent);$('#cpQR').textContent='Copied'}catch(e){}});
+const bars=(obj,cls,max=8)=>{const xs=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max);const m=Math.max(1,...xs.map(x=>x[1]));return `<div class="bars">${xs.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><div class="t ${cls}" style="width:${v/m*100}%"></div><b class="n">${v}</b></div>`).join('')}</div>`};
+async function load(){if(!C.scriptUrl||!KEY)return;$('#dash').innerHTML='<p class="muted">Loading…</p>';
+  try{const j=await post({action:'stats'});if(!j.ok){gate(j.error==='bad_key'?'Wrong officer key.':'Error: '+j.error,true);$('#dash').innerHTML='';return}gate('Unlocked.');
+    const t=j.totals;const months=Object.entries(j.byMonth).sort().slice(-12);const mm=Math.max(1,...months.map(x=>x[1]));
+    $('#dash').innerHTML=`<div class="kpis"><div><b>${t.people}</b>people in the community</div><div><b>${t.events}</b>events</div><div><b>${t.checkins}</b>check-ins</div><div><b>${t.attended?Math.round(t.returning/t.attended*100):0}%</b>of attendees came back (2+ events)</div></div>
+      <h3 style="font-size:17px;margin:4px 0 8px">New people per month</h3><div class="months">${months.map(([k,v])=>`<div style="height:${v/mm*100}%" title="${esc(k)}: ${v}"><span>${esc(k.slice(5))}/${esc(k.slice(2,4))}</span></div>`).join('')}</div>
+      <h3 style="font-size:17px;margin:34px 0 8px">Attendance by event</h3><div class="scroll"><table><thead><tr><th>Event</th><th>Date</th><th class="n">Check-ins</th><th class="n">First-timers</th><th></th></tr></thead><tbody>${j.events.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.date)}</td><td class="n">${e.count}</td><td class="n">${e.firstTimers}</td><td><button class="btn line" style="min-height:34px;padding:4px 12px;font-size:13px" data-qr='${esc(JSON.stringify({code:e.code,name:e.name,date:e.date,location:e.location}))}'>QR</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">No events yet.</td></tr>'}</tbody></table></div>
+      <div class="grid" style="gap:20px;margin-top:22px"><div><h3 style="font-size:17px;margin-bottom:6px">Majors</h3>${bars(j.byMajor,'')}</div><div><h3 style="font-size:17px;margin-bottom:6px">Year</h3>${bars(j.byYear,'red')}</div></div>
+      <p class="muted" style="margin-top:16px">Only totals are shown here. Names and emails stay in the Google Sheet, visible to officers it's shared with.</p>`;
+  }catch(e){gate('Network error loading stats.',true)}}
+$('#dash').addEventListener('click',e=>{const b=e.target.closest('[data-qr]');if(b)showQR(JSON.parse(b.dataset.qr))});
+load();
+}
+</script>
+</body>
+</html>

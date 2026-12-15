@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in · COLTECH</title>
+<meta name="claude:search" content="Event check-in page reached by scanning a QR code: shows the event name and a short form with name, university email, major and year, then confirms attendance. Bilingual Spanish and English, yellow, blue and red colors.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:var(--sun);color:#0d1b3a;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+.logo{font:800 22px Sora,sans-serif}.logo span{color:var(--red)}
+h1{font-size:clamp(32px,8vw,44px);margin:18px 0 4px}
+.card{background:#fff;color:#0d1b3a;border-radius:22px;padding:22px;display:grid;gap:14px;margin-top:20px;box-shadow:0 10px 0 #0d1b3a}
+.card input,.card select{background:#fff;color:#0d1b3a;border-color:#cfd6e4}
+.done{text-align:center;font:800 64px Sora,sans-serif}
+#lang{float:right;background:#0d1b3a;color:var(--sun);padding:6px 14px;min-height:38px}
+</style>
+</head>
+<body>
+<main>
+  <button id="lang">EN</button>
+  <div class="logo">COL<span>TECH</span></div>
+  <h1 id="evName">…</h1>
+  <div id="evMeta" style="font-weight:600"></div>
+  <form class="card" id="f" hidden>
+    <label><span data-t="email"></span><input name="email" type="email" required autocomplete="email" placeholder="gburdell3@gatech.edu"></label>
+    <label><span data-t="name"></span><input name="name" required autocomplete="name"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label><span data-t="major"></span><input name="major"></label><label><span data-t="year"></span><select name="year" id="ys"></select></label></div>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" name="alsoJoin" checked style="width:22px;min-height:22px"><span data-t="alsoJoin"></span></label>
+    <button class="btn red" type="submit" data-t="go"></button>
+    <div class="msg" id="m" role="status"></div>
+  </form>
+  <div class="card" id="ok" hidden><div class="done">✓</div><div id="okTxt" style="text-align:center;font-size:20px;font-weight:600"></div></div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const C=window.COLTECH||{};
+const T={es:{email:'Correo de GT',name:'Nombre completo',major:'Carrera',year:'Año',alsoJoin:'Inscribirme también en la lista de miembros',go:'Registrar asistencia',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],noCode:'Este enlace no tiene código de evento. Escanea el QR del evento otra vez.',noEvent:'No encontramos este evento.',closed:'El registro para este evento está cerrado.',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo registrar. Intenta de nuevo.',notSet:'El registro aún no está conectado.',ok:'¡Asistencia registrada! Bienvenido.',first:'¡Primera vez en COLTECH! Bienvenido 🇨🇴',dup:'Ya estabas registrado en este evento.',sending:'Enviando…'},
+ en:{email:'GT email',name:'Full name',major:'Major',year:'Year',alsoJoin:'Also add me to the member list',go:'Check in',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],noCode:'This link has no event code. Scan the event QR again.',noEvent:'We could not find this event.',closed:'Check-in for this event is closed.',gtOnly:'Please use your @gatech.edu email.',err:'Could not check in. Try again.',notSet:'Check-in is not connected yet.',ok:'You are checked in! Welcome.',first:'First time at COLTECH! Welcome 🇨🇴',dup:'You were already checked in to this event.',sending:'Sending…'}};
+let L='es';try{L=localStorage.getItem('coltech-lang')||(navigator.language||'es').slice(0,2)}catch(e){}if(!T[L])L='es';
+const $=s=>document.querySelector(s);
+const code=(new URLSearchParams(location.search).get('e')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let ev=null,state='load';
+const post=b=>fetch(C.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json());
+function render(){const t=T[L];document.documentElement.lang=L;$('#lang').textContent=L==='es'?'EN':'ES';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  const ys=$('#ys'),i=ys.selectedIndex;ys.innerHTML=t.years.map(y=>`<option>${y}</option>`).join('');ys.selectedIndex=Math.max(0,i);
+  if(state==='nocode'){$('#evName').textContent=t.noCode}else if(state==='noevent'){$('#evName').textContent=t.noEvent}else if(state==='notset'){$('#evName').textContent=t.notSet}
+  else if(ev){$('#evName').textContent=ev.name;const[y,m,d]=ev.date.split('-').map(Number);$('#evMeta').textContent=new Date(y,m-1,d).toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'})+(ev.location?' · '+ev.location:'');if(!ev.open)$('#evMeta').textContent+=' — '+t.closed}}
+$('#lang').addEventListener('click',()=>{L=L==='es'?'en':'es';try{localStorage.setItem('coltech-lang',L)}catch(e){}render()});
+(async()=>{
+  if(!code){state='nocode';return render()}if(!C.scriptUrl){state='notset';return render()}
+  try{const j=await post({action:'event',code});if(!j.ok){state='noevent';return render()}ev=j;state='ready';$('#f').hidden=!ev.open;
+    try{const saved=JSON.parse(localStorage.getItem('coltech-me')||'null');if(saved)['email','name','major','year'].forEach(k=>{if(saved[k])$('#f')[k].value=saved[k]})}catch(e){}
+  }catch(e){state='noevent'}render()})();
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],F=e.target,M=$('#m');
+  const b={action:'checkin',code,email:F.email.value.trim().toLowerCase(),name:F.name.value.trim(),major:F.major.value.trim(),year:F.year.value,alsoJoin:F.alsoJoin.checked};
+  if(C.requireGtEmail&&!/@gatech\.edu$/.test(b.email)){M.className='msg err';M.textContent=t.gtOnly;return}
+  M.className='msg';M.textContent=t.sending;
+  try{const j=await post(b);if(j.ok){try{localStorage.setItem('coltech-me',JSON.stringify({email:b.email,name:b.name,major:b.major,year:b.year}))}catch(e){}
+      $('#f').hidden=true;$('#ok').hidden=false;$('#okTxt').textContent=j.duplicate?t.dup:j.first?t.first:t.ok}
+    else{M.className='msg err';M.textContent=t[{gt_only:'gtOnly',closed:'closed',no_event:'noEvent'}[j.error]]||t.err}}catch(err){M.className='msg err';M.textContent=t.err}});
+render();
+}
+</script>
+</body>
+</html>

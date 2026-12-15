@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLTECH · Colombians at Georgia Tech</title>
+<meta name="claude:search" content="Bilingual Spanish and English website for a student organization of Colombian students at a university: hero with the organization name on a yellow field, mission, upcoming events, leadership board, a guide for incoming students and a join form. Bold yellow, blue and red colors inspired by a national flag, with a woven zigzag pattern band.">
+<meta name="description" content="COLTECH — Colombians at Georgia Tech">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--sun);color:#0d1b3a}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 22px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--red)}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:#0d1b3a14}
+#lang{background:#0d1b3a;color:var(--sun);padding:8px 14px;min-height:40px}
+@media(max-width:760px){.top nav{order:3;width:100%;padding-bottom:6px}}
+.hero{background:var(--sun);color:#0d1b3a;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:40px;padding-bottom:56px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--blue);display:block}
+.hero p{font-size:19px;max-width:34em;margin:18px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.hstats b{display:block;font:800 36px Sora,sans-serif;color:var(--red)}
+.art{width:100%;height:auto;display:block}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">COL<span>TECH</span></a>
+    <nav>
+      <a href="#mision" data-t="nMission"></a><a href="#eventos" data-t="nEvents"></a><a href="#junta" data-t="nBoard"></a><a href="#guia" data-t="nGuide"></a><a href="#unete" data-t="nJoin"></a>
+    </nav>
+    <button id="lang" aria-label="Change language">EN</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Colombians <em>at Georgia Tech</em></h1>
+      <p data-t="tagline"></p>
+      <div class="cta"><a class="btn" href="#unete" data-t="join"></a><a class="btn line" href="#eventos" data-t="seeEvents"></a></div>
+      <div class="hstats" id="hstats"></div>
+    </div>
+    <svg class="art" viewBox="0 0 520 440" role="img" aria-label="Atlanta skyline and the Andes mountains joined by a woven Colombian pattern">
+      <defs><pattern id="zz" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M0 24 L10 6 L20 24 L30 6 L40 24" fill="none" stroke="#0d1b3a" stroke-width="5"/><path d="M0 14 L10 -4 M30 -4 L40 14" stroke="#ce1126" stroke-width="5"/></pattern></defs>
+      <circle cx="380" cy="120" r="78" fill="#ce1126"/>
+      <path d="M0 300 L70 200 L120 250 L190 130 L260 240 L300 190 L360 270 L400 220 L520 310 V440 H0Z" fill="#003893"/>
+      <path d="M190 130 L215 172 L202 166 L190 184 L178 165 L168 168Z" fill="#fff"/>
+      <path d="M300 190 L314 212 L300 208 L290 214Z" fill="#fff"/>
+      <g fill="#0d1b3a"><rect x="300" y="250" width="34" height="120"/><rect x="340" y="214" width="40" height="156"/><path d="M360 182 L372 214 H348Z"/><rect x="386" y="262" width="30" height="108"/><rect x="422" y="236" width="26" height="134"/><rect x="454" y="276" width="44" height="94"/></g>
+      <g fill="#fcd116" opacity=".9"><rect x="350" y="230" width="6" height="8"/><rect x="364" y="250" width="6" height="8"/><rect x="350" y="270" width="6" height="8"/><rect x="308" y="268" width="6" height="8"/><rect x="430" y="256" width="6" height="8"/><rect x="394" y="282" width="6" height="8"/></g>
+      <rect x="0" y="370" width="520" height="70" fill="url(#zz)"/>
+      <rect x="0" y="370" width="520" height="70" fill="none" stroke="#0d1b3a" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<style>
+section.band{padding:72px 0}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+@media(max-width:820px){.mission{grid-template-columns:1fr}}
+.mission p.lead{font-size:clamp(20px,2.4vw,26px);line-height:1.4;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.pillars div{border-top:5px solid var(--blue);padding-top:12px}
+.pillars div:nth-child(2){border-color:var(--red)}.pillars div:nth-child(3){border-color:var(--sun)}
+.pillars h3{font-size:22px;margin-bottom:6px}
+</style>
+<section class="band" id="mision">
+  <div class="wrap">
+    <div class="mission"><h2 data-t="whoWeAre"></h2><p class="lead" id="mission"></p></div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<style>
+#eventos{background:var(--blue);color:#fff}
+.evs{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;background:#ffffff14;border-radius:16px;padding:16px 20px}
+.ev .d{font:800 34px Sora,sans-serif;color:var(--sun);line-height:1}.ev .d small{display:block;font-size:14px;font-weight:600;color:#fff}
+.ev h3{font-size:21px}
+@media(max-width:600px){.ev{grid-template-columns:80px 1fr}.ev .d{font-size:26px}.ev .p{grid-column:2}}
+</style>
+<section class="band" id="eventos">
+  <div class="wrap">
+    <h2 data-t="upcoming"></h2>
+    <div class="evs" id="evs"></div>
+    <p style="margin-top:20px" id="igLine"></p>
+  </div>
+</section>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.person{text-align:left}
+.av{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font:800 48px Sora,sans-serif;color:#fff;margin-bottom:12px}
+.person h3{font-size:20px}
+</style>
+<section class="band" id="junta">
+  <div class="wrap">
+    <h2 data-t="boardTitle"></h2>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<style>
+#guia{background:var(--card)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.guide article{background:var(--bg);border-radius:16px;padding:20px;border:1.5px solid var(--line)}
+.guide h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.guide h3 span{color:var(--red);font-size:15px}
+</style>
+<section class="band" id="guia">
+  <div class="wrap">
+    <h2 data-t="guideTitle"></h2>
+    <p class="muted" style="max-width:46em;margin:-4px 0 24px" data-t="guideSub"></p>
+    <div class="guide" id="guide"></div>
+  </div>
+</section>
+
+<style>
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px}
+@media(max-width:820px){.join{grid-template-columns:1fr}}
+.join form{display:grid;gap:14px;background:var(--card);border-radius:20px;padding:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.links{display:grid;gap:10px;margin-top:20px}
+</style>
+<section class="band" id="unete">
+  <div class="wrap join">
+    <div>
+      <h2 data-t="joinTitle"></h2>
+      <p style="font-size:18px" data-t="joinSub"></p>
+      <div class="links" id="links"></div>
+    </div>
+    <form id="joinForm">
+      <div class="two"><label><span data-t="fName"></span><input name="name" required autocomplete="name"></label><label><span data-t="fEmail"></span><input name="email" type="email" required autocomplete="email" placeholder="gburdell3@gatech.edu"></label></div>
+      <div class="two"><label><span data-t="fMajor"></span><input name="major" required></label><label><span data-t="fYear"></span><select name="year" id="yearSel"></select></label></div>
+      <label><span data-t="fHome"></span><input name="hometown" placeholder="Barranquilla, Bogotá, Medellín…"></label>
+      <label><span data-t="fInterests"></span><textarea name="interests" rows="2"></textarea></label>
+      <p class="muted" style="font-size:13px;margin:0" data-t="privacy"></p>
+      <button type="submit" class="btn red" data-t="send"></button>
+      <div class="msg" id="joinMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:#0d1b3a;color:#e9edf6;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<div class="stripe"></div>
+<footer><div class="wrap"><div><b style="font-family:Sora">COLTECH</b> · Colombians at Georgia Tech</div><div id="foot" style="font-size:14px;opacity:.85"></div></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C=window.COLTECH||{};
+const T={
+ es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',tagline:'La comunidad colombiana de Georgia Tech: estudiantes, cultura y oportunidades, en un solo lugar.',join:'Únete a COLTECH',seeEvents:'Ver eventos',whoWeAre:'Quiénes somos',upcoming:'Próximos eventos',noEvents:'Pronto anunciamos el próximo evento.',followIg:'Síguenos en Instagram para fotos y anuncios',boardTitle:'Junta directiva',guideTitle:'Guía del colombiano en Georgia Tech',guideSub:'Lo que nos hubiera gustado saber al llegar. Para trámites migratorios, la fuente oficial siempre es la oficina internacional de Georgia Tech.',joinTitle:'Únete',joinSub:'Inscríbete para recibir invitaciones a eventos, oportunidades y la información de la comunidad. Es gratis y abierto a toda la comunidad de Georgia Tech.',fName:'Nombre completo',fEmail:'Correo de GT',fMajor:'Carrera',fYear:'Año',fHome:'Ciudad de origen (opcional)',fInterests:'¿Qué te gustaría que hiciéramos? (opcional)',privacy:'Usamos estos datos solo para la comunidad COLTECH; no los compartimos.',send:'Enviar',sending:'Enviando…',ok:'¡Listo! Bienvenido a COLTECH.',dup:'Ya estabas inscrito. ¡Gracias!',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo enviar. Intenta de nuevo o escríbenos.',notSet:'El formulario aún no está conectado (falta scriptUrl en config.js).',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],engage:'Página en GT Engage',ig:'Instagram',wa:'Grupo de WhatsApp',mail:'Correo'},
+ en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',tagline:"Georgia Tech's Colombian community: students, culture and opportunities, all in one place.",join:'Join COLTECH',seeEvents:'See events',whoWeAre:'Who we are',upcoming:'Upcoming events',noEvents:'Our next event will be announced soon.',followIg:'Follow us on Instagram for photos and announcements',boardTitle:'Executive board',guideTitle:'A Colombian’s guide to Georgia Tech',guideSub:'What we wish we had known when we arrived. For immigration matters, Georgia Tech’s international office is always the official source.',joinTitle:'Join',joinSub:'Sign up to get event invitations, opportunities and community news. It’s free and open to the whole Georgia Tech community.',fName:'Full name',fEmail:'GT email',fMajor:'Major',fYear:'Year',fHome:'Hometown (optional)',fInterests:'What would you like us to do? (optional)',privacy:'We use this only for the COLTECH community and never share it.',send:'Send',sending:'Sending…',ok:'Done! Welcome to COLTECH.',dup:'You were already signed up. Thanks!',gtOnly:'Please use your @gatech.edu email.',err:'Could not send. Try again or email us.',notSet:'The form is not connected yet (scriptUrl missing in config.js).',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],engage:'GT Engage page',ig:'Instagram',wa:'WhatsApp group',mail:'Email'}
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=v=>{v=String(v??'');return /^TODO/.test(v)?`<span class="todo">${esc(v.replace(/^TODO:?\s*/,'')||'…')}</span>`:esc(v)};
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+let L='es';try{L=localStorage.getItem('coltech-lang')||(navigator.language||'es').slice(0,2)}catch(e){}if(!T[L])L='es';
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.getElementById('lang').textContent=L==='es'?'EN':'ES';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  document.getElementById('mission').innerHTML=txt(C.mission?.[L]);
+  document.getElementById('hstats').innerHTML=(C.stats||[]).filter(s=>s.value).map(s=>`<div><b>${esc(s.value)}</b>${esc(s[L])}</div>`).join('');
+  document.getElementById('pillars').innerHTML=(C.pillars||[]).map(p=>`<div><h3>${txt(p[L][0])}</h3><p>${txt(p[L][1])}</p></div>`).join('');
+  const evs=(C.events||[]).filter(e=>e.date==='TODO'||e.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+  document.getElementById('evs').innerHTML=evs.length?evs.map(e=>{let d='<span class="todo">?</span>',m='';if(/^\d{4}-\d{2}-\d{2}$/.test(e.date)){const[y,mo,da]=e.date.split('-').map(Number);const dt=new Date(y,mo-1,da);d=da;m=dt.toLocaleDateString(L,{month:'short',weekday:'short'})}
+    return `<div class="ev"><div class="d">${d}<small>${esc(m)}</small></div><div><h3>${txt(e[L])}</h3></div><div class="p">${txt(e.place)}</div></div>`}).join(''):`<p>${t.noEvents}</p>`;
+  const ig=safe(C.links?.instagram);document.getElementById('igLine').innerHTML=ig?`<a href="${esc(ig)}" style="color:var(--sun);font-weight:600">${t.followIg} →</a>`:'';
+  const cols=['var(--blue)','var(--red)','#b38f00','#0d1b3a'];
+  document.getElementById('board').innerHTML=(C.board||[]).map((p,i)=>{const ini=/^TODO/.test(p.name)?'?':p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+    return `<div class="person"><div class="av" style="background:${cols[i%4]}">${esc(ini)}</div><h3>${txt(p.name)}</h3><div style="font-weight:600;color:var(--red)">${txt(p.role?.[L])}</div><div class="muted">${esc([p.major,p.from].filter(Boolean).join(' · '))}</div></div>`}).join('');
+  document.getElementById('guide').innerHTML=(C.guide||[]).map((g,i)=>`<article><h3><span>${String(i+1).padStart(2,'0')}</span>${txt(g[L][0])}</h3><p style="margin:0">${txt(g[L][1])}</p>${safe(g.link)?`<p style="margin:10px 0 0"><a href="${esc(g.link)}">Más / More →</a></p>`:''}</article>`).join('');
+  const lk=C.links||{};document.getElementById('links').innerHTML=[['engage',t.engage],['instagram',t.ig],['whatsapp',t.wa]].filter(([k])=>safe(lk[k])).map(([k,l])=>`<a class="btn line" href="${esc(lk[k])}" style="justify-content:flex-start">${l} →</a>`).join('')+(lk.email?`<div>${t.mail}: <b>${esc(lk.email)}</b></div>`:'');
+  document.getElementById('foot').innerHTML=lk.email?esc(lk.email):'';
+  const ys=document.getElementById('yearSel'),cur=ys.selectedIndex;ys.innerHTML=t.years.map(y=>`<option>${esc(y)}</option>`).join('');ys.selectedIndex=Math.max(0,cur);
+}
+document.getElementById('lang').addEventListener('click',()=>{L=L==='es'?'en':'es';try{localStorage.setItem('coltech-lang',L)}catch(e){}render()});
+const F=document.getElementById('joinForm'),M=document.getElementById('joinMsg');
+F.addEventListener('submit',async e=>{
+  e.preventDefault();const t=T[L];const data=Object.fromEntries(new FormData(F));data.email=data.email.trim().toLowerCase();
+  if(C.requireGtEmail&&!/@gatech\.edu$/.test(data.email)){M.className='msg err';M.textContent=t.gtOnly;return}
+  if(!C.scriptUrl){M.className='msg err';M.textContent=t.notSet;return}
+  M.className='msg';M.textContent=t.sending;
+  try{const r=await fetch(C.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'join',...data})});const j=await r.json();
+    if(j.ok){M.className='msg ok';M.textContent=j.duplicate?t.dup:t.ok;F.reset()}else{M.className='msg err';M.textContent=j.error==='gt_only'?t.gtOnly:t.err}}catch(err){M.className='msg err';M.textContent=t.err}
+});
+render();
+}
+</script>
+</body>
+</html>
