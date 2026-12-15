@@ -7,6 +7,12 @@
 <meta name="claude:search" content="Bilingual Spanish and English website for a student organization of Colombian students at a university: hero with the organization name on a yellow field, mission, upcoming events, leadership board, a guide for incoming students and a join form. Bold yellow, blue and red colors inspired by a national flag, with a woven zigzag pattern band.">
 <meta name="description" content="COLTECH — Colombians at Georgia Tech">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="COLTECH · Colombians at Georgia Tech">
+<meta property="og:description" content="La comunidad colombiana de Georgia Tech · Georgia Tech's Colombian community">
+<meta property="og:image" content="https://daga280206-tech.github.io/coltech-site/logo.png">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,7 +36,7 @@
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
 .hstats b{display:block;font:800 36px Sora,sans-serif;color:var(--red)}
-.art{width:100%;height:auto;display:block}
+.art{width:100%;max-width:460px;height:auto;display:block;justify-self:center;background:#fff;border-radius:32px;box-shadow:0 18px 40px #0d1b3a33}
 </style>
 <header class="top">
   <div class="wrap">
@@ -49,17 +55,7 @@
       <div class="cta"><a class="btn" href="#unete" data-t="join"></a><a class="btn line" href="#eventos" data-t="seeEvents"></a></div>
       <div class="hstats" id="hstats"></div>
     </div>
-    <svg class="art" viewBox="0 0 520 440" role="img" aria-label="Atlanta skyline and the Andes mountains joined by a woven Colombian pattern">
-      <defs><pattern id="zz" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M0 24 L10 6 L20 24 L30 6 L40 24" fill="none" stroke="#0d1b3a" stroke-width="5"/><path d="M0 14 L10 -4 M30 -4 L40 14" stroke="#ce1126" stroke-width="5"/></pattern></defs>
-      <circle cx="380" cy="120" r="78" fill="#ce1126"/>
-      <path d="M0 300 L70 200 L120 250 L190 130 L260 240 L300 190 L360 270 L400 220 L520 310 V440 H0Z" fill="#003893"/>
-      <path d="M190 130 L215 172 L202 166 L190 184 L178 165 L168 168Z" fill="#fff"/>
-      <path d="M300 190 L314 212 L300 208 L290 214Z" fill="#fff"/>
-      <g fill="#0d1b3a"><rect x="300" y="250" width="34" height="120"/><rect x="340" y="214" width="40" height="156"/><path d="M360 182 L372 214 H348Z"/><rect x="386" y="262" width="30" height="108"/><rect x="422" y="236" width="26" height="134"/><rect x="454" y="276" width="44" height="94"/></g>
-      <g fill="#fcd116" opacity=".9"><rect x="350" y="230" width="6" height="8"/><rect x="364" y="250" width="6" height="8"/><rect x="350" y="270" width="6" height="8"/><rect x="308" y="268" width="6" height="8"/><rect x="430" y="256" width="6" height="8"/><rect x="394" y="282" width="6" height="8"/></g>
-      <rect x="0" y="370" width="520" height="70" fill="url(#zz)"/>
-      <rect x="0" y="370" width="520" height="70" fill="none" stroke="#0d1b3a" stroke-width="4"/>
-    </svg>
+    <img class="art" src="logo.webp" width="800" height="800" alt="COLTECH logo: Tech Tower in front of the Andes, wrapped in a Colombian flag ribbon">
   </div>
 </section>
 <div class="stripe"></div>
@@ -71,7 +67,7 @@ section.band{padding:72px 0}
 .mission p.lead{font-size:clamp(20px,2.4vw,26px);line-height:1.4;margin:0}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
 .pillars div{border-top:5px solid var(--blue);padding-top:12px}
-.pillars div:nth-child(2){border-color:var(--red)}.pillars div:nth-child(3){border-color:var(--sun)}
+.pillars div:nth-child(3n+2){border-color:var(--red)}.pillars div:nth-child(3n){border-color:var(--sun)}
 .pillars h3{font-size:22px;margin-bottom:6px}
 </style>
 <section class="band" id="mision">
@@ -157,15 +153,15 @@ footer{background:#0d1b3a;color:#e9edf6;padding:36px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <div class="stripe"></div>
-<footer><div class="wrap"><div><b style="font-family:Sora">COLTECH</b> · Colombians at Georgia Tech</div><div id="foot" style="font-size:14px;opacity:.85"></div></div></footer>
+<footer><div class="wrap"><div><b style="font-family:Sora">COLTECH</b> · Colombians at Georgia Tech</div><div id="foot" style="font-size:14px;opacity:.85"></div><p data-t="rso" style="flex-basis:100%;margin:0;font-size:13px;opacity:.7"></p></div></footer>
 
 <script src="config.js"></script>
 <script>
 {
 const C=window.COLTECH||{};
 const T={
- es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',tagline:'La comunidad colombiana de Georgia Tech: estudiantes, cultura y oportunidades, en un solo lugar.',join:'Únete a COLTECH',seeEvents:'Ver eventos',whoWeAre:'Quiénes somos',upcoming:'Próximos eventos',noEvents:'Pronto anunciamos el próximo evento.',followIg:'Síguenos en Instagram para fotos y anuncios',boardTitle:'Junta directiva',guideTitle:'Guía del colombiano en Georgia Tech',guideSub:'Lo que nos hubiera gustado saber al llegar. Para trámites migratorios, la fuente oficial siempre es la oficina internacional de Georgia Tech.',joinTitle:'Únete',joinSub:'Inscríbete para recibir invitaciones a eventos, oportunidades y la información de la comunidad. Es gratis y abierto a toda la comunidad de Georgia Tech.',fName:'Nombre completo',fEmail:'Correo de GT',fMajor:'Carrera',fYear:'Año',fHome:'Ciudad de origen (opcional)',fInterests:'¿Qué te gustaría que hiciéramos? (opcional)',privacy:'Usamos estos datos solo para la comunidad COLTECH; no los compartimos.',send:'Enviar',sending:'Enviando…',ok:'¡Listo! Bienvenido a COLTECH.',dup:'Ya estabas inscrito. ¡Gracias!',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo enviar. Intenta de nuevo o escríbenos.',notSet:'El formulario aún no está conectado (falta scriptUrl en config.js).',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],engage:'Página en GT Engage',ig:'Instagram',wa:'Grupo de WhatsApp',mail:'Correo'},
- en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',tagline:"Georgia Tech's Colombian community: students, culture and opportunities, all in one place.",join:'Join COLTECH',seeEvents:'See events',whoWeAre:'Who we are',upcoming:'Upcoming events',noEvents:'Our next event will be announced soon.',followIg:'Follow us on Instagram for photos and announcements',boardTitle:'Executive board',guideTitle:'A Colombian’s guide to Georgia Tech',guideSub:'What we wish we had known when we arrived. For immigration matters, Georgia Tech’s international office is always the official source.',joinTitle:'Join',joinSub:'Sign up to get event invitations, opportunities and community news. It’s free and open to the whole Georgia Tech community.',fName:'Full name',fEmail:'GT email',fMajor:'Major',fYear:'Year',fHome:'Hometown (optional)',fInterests:'What would you like us to do? (optional)',privacy:'We use this only for the COLTECH community and never share it.',send:'Send',sending:'Sending…',ok:'Done! Welcome to COLTECH.',dup:'You were already signed up. Thanks!',gtOnly:'Please use your @gatech.edu email.',err:'Could not send. Try again or email us.',notSet:'The form is not connected yet (scriptUrl missing in config.js).',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],engage:'GT Engage page',ig:'Instagram',wa:'WhatsApp group',mail:'Email'}
+ es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',tagline:'La comunidad colombiana de Georgia Tech: estudiantes, cultura y oportunidades, en un solo lugar.',join:'Únete a COLTECH',seeEvents:'Ver eventos',whoWeAre:'Quiénes somos',upcoming:'Próximos eventos',noEvents:'Pronto anunciamos el próximo evento.',followIg:'Síguenos en Instagram para fotos y anuncios',boardTitle:'Junta directiva',guideTitle:'Guía del colombiano en Georgia Tech',guideSub:'Lo que nos hubiera gustado saber al llegar. Para trámites migratorios, la fuente oficial siempre es la oficina internacional de Georgia Tech.',joinTitle:'Únete',joinSub:'Inscríbete para recibir invitaciones a eventos, oportunidades y la información de la comunidad. Es gratis y abierto a toda la comunidad de Georgia Tech.',fName:'Nombre completo',fEmail:'Correo de GT',fMajor:'Carrera',fYear:'Año',fHome:'Ciudad de origen (opcional)',fInterests:'¿Qué te gustaría que hiciéramos? (opcional)',privacy:'Usamos estos datos solo para la comunidad COLTECH; no los compartimos.',send:'Enviar',sending:'Enviando…',ok:'¡Listo! Bienvenido a COLTECH.',dup:'Ya estabas inscrito. ¡Gracias!',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo enviar. Intenta de nuevo o escríbenos.',notSet:'El formulario aún no está conectado (falta scriptUrl en config.js).',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],engage:'Página en GT Engage',ig:'Instagram',wa:'Grupo de WhatsApp',mail:'Correo',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
+ en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',tagline:"Georgia Tech's Colombian community: students, culture and opportunities, all in one place.",join:'Join COLTECH',seeEvents:'See events',whoWeAre:'Who we are',upcoming:'Upcoming events',noEvents:'Our next event will be announced soon.',followIg:'Follow us on Instagram for photos and announcements',boardTitle:'Executive board',guideTitle:'A Colombian’s guide to Georgia Tech',guideSub:'What we wish we had known when we arrived. For immigration matters, Georgia Tech’s international office is always the official source.',joinTitle:'Join',joinSub:'Sign up to get event invitations, opportunities and community news. It’s free and open to the whole Georgia Tech community.',fName:'Full name',fEmail:'GT email',fMajor:'Major',fYear:'Year',fHome:'Hometown (optional)',fInterests:'What would you like us to do? (optional)',privacy:'We use this only for the COLTECH community and never share it.',send:'Send',sending:'Sending…',ok:'Done! Welcome to COLTECH.',dup:'You were already signed up. Thanks!',gtOnly:'Please use your @gatech.edu email.',err:'Could not send. Try again or email us.',notSet:'The form is not connected yet (scriptUrl missing in config.js).',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],engage:'GT Engage page',ig:'Instagram',wa:'WhatsApp group',mail:'Email',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=v=>{v=String(v??'');return /^TODO/.test(v)?`<span class="todo">${esc(v.replace(/^TODO:?\s*/,'')||'…')}</span>`:esc(v)};
@@ -184,7 +180,7 @@ function render(){
   const ig=safe(C.links?.instagram);document.getElementById('igLine').innerHTML=ig?`<a href="${esc(ig)}" style="color:var(--sun);font-weight:600">${t.followIg} →</a>`:'';
   const cols=['var(--blue)','var(--red)','#b38f00','#0d1b3a'];
   document.getElementById('board').innerHTML=(C.board||[]).map((p,i)=>{const ini=/^TODO/.test(p.name)?'?':p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('');
-    return `<div class="person"><div class="av" style="background:${cols[i%4]}">${esc(ini)}</div><h3>${txt(p.name)}</h3><div style="font-weight:600;color:var(--red)">${txt(p.role?.[L])}</div><div class="muted">${esc([p.major,p.from].filter(Boolean).join(' · '))}</div></div>`}).join('');
+    return `<div class="person"><div class="av" style="background:${cols[i%4]}">${esc(ini)}</div><h3>${txt(p.name)}</h3><div style="font-weight:600;color:var(--red)">${txt(p.role?.[L])}</div><div class="muted">${esc([p.major,p.year?.[L],p.from].filter(Boolean).join(' · '))}</div></div>`}).join('');
   document.getElementById('guide').innerHTML=(C.guide||[]).map((g,i)=>`<article><h3><span>${String(i+1).padStart(2,'0')}</span>${txt(g[L][0])}</h3><p style="margin:0">${txt(g[L][1])}</p>${safe(g.link)?`<p style="margin:10px 0 0"><a href="${esc(g.link)}">Más / More →</a></p>`:''}</article>`).join('');
   const lk=C.links||{};document.getElementById('links').innerHTML=[['engage',t.engage],['instagram',t.ig],['whatsapp',t.wa]].filter(([k])=>safe(lk[k])).map(([k,l])=>`<a class="btn line" href="${esc(lk[k])}" style="justify-content:flex-start">${l} →</a>`).join('')+(lk.email?`<div>${t.mail}: <b>${esc(lk.email)}</b></div>`:'');
   document.getElementById('foot').innerHTML=lk.email?esc(lk.email):'';

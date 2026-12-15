@@ -11,15 +11,15 @@ window.COLTECH = {
   requireGtEmail: true,
 
   links: {
-    engage: "",      // GT Engage page, e.g. https://gatech.campuslabs.com/engage/organization/...
-    instagram: "",   // e.g. https://www.instagram.com/coltech_gt/
+    engage: "https://gatech.campuslabs.com/engage/organization/coltech",
+    instagram: "https://www.instagram.com/coltech.gt/",
     whatsapp: "",    // community invite link (optional)
-    email: ""        // e.g. coltech@gatech.edu (shown as text)
+    email: "coltech2627@gmail.com"  // shown as text
   },
 
   mission: {
-    es: "TODO: Misión de COLTECH en 2–3 frases. Quiénes somos, para quién es la organización y qué hacemos.",
-    en: "TODO: COLTECH's mission in 2–3 sentences. Who we are, who the organization is for, and what we do."
+    es: "COLTECH, la Asociación de Colombianos en Georgia Tech, es una comunidad acogedora donde los estudiantes colombianos se conectan, se apoyan para salir adelante en lo académico y lo social, y encuentran oportunidades profesionales en Estados Unidos, Colombia o cualquier lugar del mundo. Traemos la cultura colombiana al campus y apoyamos a comunidades colombianas en situación vulnerable.",
+    en: "COLTECH, the Association of Colombians at Georgia Tech, is a welcoming community where Colombian students connect, support each other academically and socially, and find professional opportunities in the U.S., Colombia or anywhere in the world. We bring Colombian culture to campus and support Colombian communities in vulnerable situations."
   },
 
   stats: [ // Numbers for the hero. Leave value "" to hide one.
@@ -28,21 +28,24 @@ window.COLTECH = {
     { value: "", es: "carreras representadas", en: "majors represented" }
   ],
 
-  pillars: [
-    { es: ["Comunidad", "TODO: una frase sobre eventos sociales, asados, partidos de la Selección…"], en: ["Community", "TODO: one sentence on social events, asados, Selección watch parties…"] },
-    { es: ["Carrera", "TODO: una frase sobre networking, mentorías y oportunidades."], en: ["Career", "TODO: one sentence on networking, mentoring and opportunities."] },
-    { es: ["Cultura", "TODO: una frase sobre compartir la cultura colombiana en Georgia Tech."], en: ["Culture", "TODO: one sentence on sharing Colombian culture at Georgia Tech."] }
+  pillars: [ // From the constitution, Article II (Purpose).
+    { es: ["Comunidad", "Un espacio acogedor para que los estudiantes colombianos se conozcan y hagan networking."], en: ["Community", "A welcoming place for Colombian students to meet each other and network."] },
+    { es: ["Academia", "Nos apoyamos para que cada miembro salga adelante en lo académico y lo social en Georgia Tech."], en: ["Academics", "We help each other succeed academically and socially at Georgia Tech."] },
+    { es: ["Carrera", "Guiamos a los miembros hacia oportunidades profesionales en EE. UU., Colombia o cualquier lugar del mundo."], en: ["Career", "We guide members toward professional opportunities in the U.S., Colombia or anywhere in the world."] },
+    { es: ["Cultura", "Un lugar para vivir y compartir la cultura colombiana cerca del campus."], en: ["Culture", "A place to live and share Colombian culture close to campus."] },
+    { es: ["Impacto social", "Apoyamos a comunidades colombianas en situación vulnerable."], en: ["Giving back", "We support Colombian communities in vulnerable and underprivileged situations."] }
   ],
 
   events: [ // date as YYYY-MM-DD. Past events hide automatically.
     { date: "TODO", place: "TODO", es: "TODO: Nombre del próximo evento", en: "TODO: Next event name" }
   ],
 
-  board: [
-    { name: "Daniel Gomez", role: { es: "Fundador", en: "Founder" }, major: "Aerospace Engineering", from: "" },
-    { name: "TODO", role: { es: "TODO: cargo", en: "TODO: role" }, major: "", from: "" },
-    { name: "TODO", role: { es: "TODO: cargo", en: "TODO: role" }, major: "", from: "" },
-    { name: "TODO", role: { es: "TODO: cargo", en: "TODO: role" }, major: "", from: "" }
+  board: [ // year is optional; from = hometown
+    { name: "Daniel Gomez", role: { es: "Fundador", en: "Founder" }, major: "Aerospace Engineering", year: { es: "", en: "" }, from: "" },
+    { name: "Nolwenn Amortegui", role: { es: "Vicepresidenta Externa", en: "External Vice President" }, major: "Aerospace Engineering", year: { es: "3er año", en: "3rd year" }, from: "Bogotá" },
+    { name: "Martin Alonso", role: { es: "Vicepresidente Interno", en: "Internal Vice President" }, major: "Industrial Engineering", year: { es: "3er año", en: "3rd year" }, from: "Bogotá" },
+    { name: "Andres Saa", role: { es: "Tesorero", en: "Treasurer" }, major: "Industrial Engineering", year: { es: "2do año", en: "2nd year" }, from: "Cali" },
+    { name: "Silvana Aristizabal", role: { es: "Secretaria", en: "Secretary" }, major: "Biomedical Engineering", year: { es: "3er año", en: "3rd year" }, from: "Cartagena" }
   ],
 
   guide: [ // Guide for incoming Colombian students. Add real links as you collect them.
