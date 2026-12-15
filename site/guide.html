@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía · COLTECH</title>
+<meta name="description" content="Guía del colombiano en Georgia Tech · A Colombian's guide to Georgia Tech">
+<meta property="og:title" content="Guía del colombiano en Georgia Tech · COLTECH">
+<meta property="og:image" content="https://daga280206-tech.github.io/coltech-site/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<!--
+  One page for every topic of the newcomer guide. The text comes from `guide` in config.js;
+  the link is guide.html?t=<id>. Officers never need to edit this file.
+-->
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--sun);color:#0d1b3a}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 22px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--red)}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:#0d1b3a14}
+#lang{background:#0d1b3a;color:var(--sun);padding:8px 14px;min-height:40px}
+@media(max-width:760px){.top nav{order:3;width:100%;padding-bottom:6px}}
+
+.ghero{background:var(--blue);color:#fff;padding:28px 0 56px;position:relative;overflow:hidden}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--sun);font-weight:600;text-decoration:none;padding:8px 0;margin-bottom:28px}
+.back:hover{text-decoration:underline}
+.num{font:800 clamp(64px,12vw,140px) Sora,sans-serif;line-height:.85;color:var(--sun);opacity:.95}
+.num small{font-size:.22em;color:#ffffffaa;margin-left:.3em;letter-spacing:.05em}
+.ghero h1{font-size:clamp(38px,6.5vw,72px);font-weight:800;margin:14px 0 16px;max-width:14em}
+.ghero .lead{font-size:clamp(18px,2.2vw,22px);max-width:36em;margin:0;color:#e9edf6}
+
+.gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;padding:56px 20px 64px}
+@media(max-width:900px){.gbody{grid-template-columns:1fr;gap:32px}}
+.gtext p{font-size:18px;line-height:1.75;margin:0 0 22px;max-width:40em}
+.gtext p:first-child{font-size:21px;line-height:1.6}
+.side{display:grid;gap:18px;align-content:start}
+.box{background:var(--card);border-radius:20px;padding:22px;border:1.5px solid var(--line)}
+.box h2{font-size:20px;margin-bottom:12px}
+.box .btn{width:100%;justify-content:space-between;text-align:left}
+.box .links{display:grid;gap:10px}
+.note{border-left:6px solid var(--red)}
+.note p{margin:0 0 12px;font-size:15px}
+
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.pn{grid-template-columns:1fr}}
+.pn a{display:block;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;transition:border-color .15s,transform .15s}
+.pn a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.pn a.next{text-align:right}
+.pn small{display:block;color:var(--mute);font-weight:600;margin-bottom:4px}
+.pn b{font:800 20px Sora,sans-serif}
+.all{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.all a{text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line)}
+.all a[aria-current]{background:var(--sun);color:#0d1b3a;border-color:var(--sun)}
+.all a:not([aria-current]):hover{border-color:var(--blue)}
+
+footer{background:#0d1b3a;color:#e9edf6;padding:36px 0}
+main{padding-bottom:64px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">COL<span>TECH</span></a>
+    <nav>
+      <a href="index.html#mision" data-t="nMission"></a><a href="index.html#eventos" data-t="nEvents"></a><a href="index.html#junta" data-t="nBoard"></a><a href="index.html#guia" data-t="nGuide"></a><a href="index.html#unete" data-t="nJoin"></a>
+    </nav>
+    <button id="lang" aria-label="Change language">EN</button>
+  </div>
+</header>
+
+<main id="page"></main>
+
+<div class="stripe"></div>
+<footer><div class="wrap"><div><b style="font-family:Sora">COLTECH</b> · Colombians at Georgia Tech</div><div id="foot" style="font-size:14px;opacity:.85"></div><p data-t="rso" style="flex-basis:100%;margin:0;font-size:13px;opacity:.7"></p></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C=window.COLTECH||{};
+const T={
+ es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',guide:'Guía del colombiano en Georgia Tech',back:'Volver a la guía',of:'de',links:'Enlaces útiles',oieT:'Fuente oficial',oie:'Para visas, estatus migratorio y permisos de trabajo, la fuente oficial siempre es la Office of International Education (OIE) de Georgia Tech. Esta guía es una ayuda entre estudiantes, no asesoría oficial.',oieBtn:'Office of International Education',ask:'¿Tienes una pregunta o un consejo para agregar?',write:'Escríbenos',prev:'Anterior',next:'Siguiente',all:'Todos los temas',notFound:'No encontramos ese tema de la guía.',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
+ en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',guide:'A Colombian’s guide to Georgia Tech',back:'Back to the guide',of:'of',links:'Useful links',oieT:'Official source',oie:'For visas, immigration status and work permission, the official source is always Georgia Tech’s Office of International Education (OIE). This guide is help from fellow students, not official advice.',oieBtn:'Office of International Education',ask:'Have a question or a tip to add?',write:'Write to us',prev:'Previous',next:'Next',all:'All topics',notFound:'We couldn’t find that guide topic.',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
+};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=v=>{v=String(v??'');return /^TODO/.test(v)?`<span class="todo">${esc(v.replace(/^TODO:?\s*/,'')||'…')}</span>`:esc(v)};
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const plain=v=>String(v??'').replace(/^TODO:?\s*/,'');
+let L='es';try{L=localStorage.getItem('coltech-lang')||(navigator.language||'es').slice(0,2)}catch(e){}if(!T[L])L='es';
+
+const G=C.guide||[];
+const key=new URLSearchParams(location.search).get('t')||'';
+let i=G.findIndex(g=>g.id===key);if(i<0&&/^\d+$/.test(key))i=+key-1; // numbers work too: guide.html?t=2
+const g=G[i];
+const href=k=>'guide.html?t='+encodeURIComponent(G[k].id||String(k+1));
+const n=k=>String(k+1).padStart(2,'0');
+
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.getElementById('lang').textContent=L==='es'?'EN':'ES';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  const email=C.links?.email||'';document.getElementById('foot').textContent=email;
+  const P=document.getElementById('page');
+  if(!g){document.title='COLTECH';P.innerHTML=`<section class="ghero"><div class="wrap"><a class="back" href="index.html#guia">← ${t.back}</a><h1>${t.notFound}</h1></div></section>`;return}
+  document.title=plain(g[L][0])+' · '+t.guide+' · COLTECH';
+  const paras=(g.more?.[L]||[g[L][1]]).map(p=>`<p>${txt(p)}</p>`).join('');
+  const lk=(g.links||[]).filter(l=>safe(l.url)).concat(safe(g.link)?[{es:'Más información',en:'More information',url:g.link}]:[]);
+  const prev=i>0?`<a class="prev" href="${href(i-1)}"><small>← ${t.prev}</small><b>${txt(G[i-1][L][0])}</b></a>`:'<span></span>';
+  const next=i<G.length-1?`<a class="next" href="${href(i+1)}"><small>${t.next} →</small><b>${txt(G[i+1][L][0])}</b></a>`:'<span></span>';
+  P.innerHTML=`
+  <section class="ghero"><div class="wrap">
+    <a class="back" href="index.html#guia">← ${t.back}</a>
+    <div class="num" aria-hidden="true">${n(i)}<small>${t.of} ${n(G.length-1)}</small></div>
+    <h1>${txt(g[L][0])}</h1>
+    <p class="lead">${txt(g[L][1])}</p>
+  </div></section>
+  <div class="stripe"></div>
+  <div class="wrap gbody">
+    <article class="gtext">${paras}</article>
+    <aside class="side">
+      ${lk.length?`<div class="box"><h2>${t.links}</h2><div class="links">${lk.map(l=>`<a class="btn line" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l[L]||l.url)} <span aria-hidden="true">↗</span></a>`).join('')}</div></div>`:''}
+      <div class="box note"><h2>${t.oieT}</h2><p>${t.oie}</p><a class="btn" href="https://oie.gatech.edu/" target="_blank" rel="noopener">${t.oieBtn} <span aria-hidden="true">↗</span></a></div>
+      ${email?`<div class="box"><h2>${t.ask}</h2><p style="margin:0">${t.write}: <b>${esc(email)}</b></p></div>`:''}
+    </aside>
+  </div>
+  <nav class="wrap" aria-label="${t.all}">
+    <div class="pn">${prev}${next}</div>
+    <div class="all">${G.map((x,k)=>`<a href="${href(k)}"${k===i?' aria-current="page"':''}>${n(k)} · ${txt(x[L][0])}</a>`).join('')}</div>
+  </nav>`;
+}
+document.getElementById('lang').addEventListener('click',()=>{L=L==='es'?'en':'es';try{localStorage.setItem('coltech-lang',L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>

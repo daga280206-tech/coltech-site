@@ -109,18 +109,9 @@ section.band{padding:72px 0}
 <style>
 #guia{background:var(--card)}
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.gcard{display:block;width:100%;text-align:left;cursor:pointer;background:var(--bg);color:var(--ink);font-weight:400;border-radius:16px;padding:20px;border:1.5px solid var(--line);transition:border-color .15s,transform .15s}
+.gcard{display:block;text-decoration:none;background:var(--bg);color:var(--ink);font-weight:400;border-radius:16px;padding:20px;border:1.5px solid var(--line);transition:border-color .15s,transform .15s}
 .gcard:hover{border-color:var(--blue);transform:translateY(-2px)}
 .gcard .more{display:block;margin-top:12px;color:var(--red);font-weight:600}
-#gdlg{width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px #0d1b3a55}
-#gdlg::backdrop{background:#0d1b3acc}
-#gdlg header{position:sticky;top:0;background:var(--sun);color:#0d1b3a;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
-#gdlg header h2{font-size:clamp(24px,4vw,34px);margin:0;flex:1}
-#gdlg header span{display:block;font-size:15px;color:var(--red);margin-bottom:4px}
-#gdlg .x{background:#0d1b3a;color:var(--sun);padding:8px 16px;min-height:40px;flex:none}
-#gdlg .body{padding:20px 24px 28px}
-#gdlg .body p{margin:0 0 14px;font-size:17px}
-#gdlg .body .links{margin-top:18px}
 .guide h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
 .guide h3 span{color:var(--red);font-size:15px}
 </style>
@@ -129,7 +120,6 @@ section.band{padding:72px 0}
     <h2 data-t="guideTitle"></h2>
     <p class="muted" style="max-width:46em;margin:-4px 0 24px" data-t="guideSub"></p>
     <div class="guide" id="guide"></div>
-    <dialog id="gdlg" aria-labelledby="gTitle"><header><h2 id="gTitle"></h2><button type="button" class="x" id="gClose"></button></header><div class="body" id="gBody"></div></dialog>
   </div>
 </section>
 
@@ -172,8 +162,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const C=window.COLTECH||{};
 const T={
- es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',tagline:'La comunidad colombiana de Georgia Tech: estudiantes, cultura y oportunidades, en un solo lugar.',join:'Únete a COLTECH',seeEvents:'Ver eventos',whoWeAre:'Quiénes somos',upcoming:'Próximos eventos',noEvents:'Pronto anunciamos el próximo evento.',followIg:'Síguenos en Instagram para fotos y anuncios',boardTitle:'Junta directiva',guideTitle:'Guía del colombiano en Georgia Tech',guideSub:'Lo que nos hubiera gustado saber al llegar. Para trámites migratorios, la fuente oficial siempre es la Office of International Education (OIE) de Georgia Tech.',joinTitle:'Únete',joinSub:'Déjanos tus datos para unirte a la comunidad y recibir invitaciones a eventos, oportunidades y noticias de COLTECH.',fName:'Nombre completo',fEmail:'Correo de GT',fMajor:'Carrera',fYear:'Año',fHome:'Ciudad de origen (opcional)',fInterests:'¿Qué te gustaría que hiciéramos? (opcional)',privacy:'Usamos estos datos solo para la comunidad COLTECH; no los compartimos.',send:'Enviar',sending:'Enviando…',ok:'¡Listo! Bienvenido a COLTECH.',dup:'Ya estabas inscrito. ¡Gracias!',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo enviar. Intenta de nuevo o escríbenos.',notSet:'El formulario aún no está conectado (falta scriptUrl en config.js).',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],engage:'Página en GT Engage',ig:'Instagram',wa:'Grupo de WhatsApp',mail:'Correo',readMore:'Leer más',close:'Cerrar',usefulLinks:'Enlaces útiles',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
- en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',tagline:"Georgia Tech's Colombian community: students, culture and opportunities, all in one place.",join:'Join COLTECH',seeEvents:'See events',whoWeAre:'Who we are',upcoming:'Upcoming events',noEvents:'Our next event will be announced soon.',followIg:'Follow us on Instagram for photos and announcements',boardTitle:'Executive board',guideTitle:'A Colombian’s guide to Georgia Tech',guideSub:'What we wish we had known when we arrived. For immigration matters, Georgia Tech’s Office of International Education (OIE) is always the official source.',joinTitle:'Join',joinSub:'Leave your details to join the community and get invitations to events, opportunities and COLTECH news.',fName:'Full name',fEmail:'GT email',fMajor:'Major',fYear:'Year',fHome:'Hometown (optional)',fInterests:'What would you like us to do? (optional)',privacy:'We use this only for the COLTECH community and never share it.',send:'Send',sending:'Sending…',ok:'Done! Welcome to COLTECH.',dup:'You were already signed up. Thanks!',gtOnly:'Please use your @gatech.edu email.',err:'Could not send. Try again or email us.',notSet:'The form is not connected yet (scriptUrl missing in config.js).',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],engage:'GT Engage page',ig:'Instagram',wa:'WhatsApp group',mail:'Email',readMore:'Read more',close:'Close',usefulLinks:'Useful links',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
+ es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',tagline:'La comunidad colombiana de Georgia Tech: estudiantes, cultura y oportunidades, en un solo lugar.',join:'Únete a COLTECH',seeEvents:'Ver eventos',whoWeAre:'Quiénes somos',upcoming:'Próximos eventos',noEvents:'Pronto anunciamos el próximo evento.',followIg:'Síguenos en Instagram para fotos y anuncios',boardTitle:'Junta directiva',guideTitle:'Guía del colombiano en Georgia Tech',guideSub:'Lo que nos hubiera gustado saber al llegar. Para trámites migratorios, la fuente oficial siempre es la Office of International Education (OIE) de Georgia Tech.',joinTitle:'Únete',joinSub:'Déjanos tus datos para unirte a la comunidad y recibir invitaciones a eventos, oportunidades y noticias de COLTECH.',fName:'Nombre completo',fEmail:'Correo de GT',fMajor:'Carrera',fYear:'Año',fHome:'Ciudad de origen (opcional)',fInterests:'¿Qué te gustaría que hiciéramos? (opcional)',privacy:'Usamos estos datos solo para la comunidad COLTECH; no los compartimos.',send:'Enviar',sending:'Enviando…',ok:'¡Listo! Bienvenido a COLTECH.',dup:'Ya estabas inscrito. ¡Gracias!',gtOnly:'Usa tu correo @gatech.edu.',err:'No se pudo enviar. Intenta de nuevo o escríbenos.',notSet:'El formulario aún no está conectado (falta scriptUrl en config.js).',years:['Primer año','Segundo año','Tercer año','Cuarto año o más','Posgrado','Otro'],engage:'Página en GT Engage',ig:'Instagram',wa:'Grupo de WhatsApp',mail:'Correo',readMore:'Leer más',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
+ en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',tagline:"Georgia Tech's Colombian community: students, culture and opportunities, all in one place.",join:'Join COLTECH',seeEvents:'See events',whoWeAre:'Who we are',upcoming:'Upcoming events',noEvents:'Our next event will be announced soon.',followIg:'Follow us on Instagram for photos and announcements',boardTitle:'Executive board',guideTitle:'A Colombian’s guide to Georgia Tech',guideSub:'What we wish we had known when we arrived. For immigration matters, Georgia Tech’s Office of International Education (OIE) is always the official source.',joinTitle:'Join',joinSub:'Leave your details to join the community and get invitations to events, opportunities and COLTECH news.',fName:'Full name',fEmail:'GT email',fMajor:'Major',fYear:'Year',fHome:'Hometown (optional)',fInterests:'What would you like us to do? (optional)',privacy:'We use this only for the COLTECH community and never share it.',send:'Send',sending:'Sending…',ok:'Done! Welcome to COLTECH.',dup:'You were already signed up. Thanks!',gtOnly:'Please use your @gatech.edu email.',err:'Could not send. Try again or email us.',notSet:'The form is not connected yet (scriptUrl missing in config.js).',years:['First year','Second year','Third year','Fourth year or more','Graduate','Other'],engage:'GT Engage page',ig:'Instagram',wa:'WhatsApp group',mail:'Email',readMore:'Read more',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=v=>{v=String(v??'');return /^TODO/.test(v)?`<span class="todo">${esc(v.replace(/^TODO:?\s*/,'')||'…')}</span>`:esc(v)};
@@ -181,19 +171,6 @@ const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const photo=u=>/^(https:\/\/|[\w-]+\/)?[\w.-]+\.(webp|png|jpe?g)$/i.test(u||'')?u:'';
 let L='es';try{L=localStorage.getItem('coltech-lang')||(navigator.language||'es').slice(0,2)}catch(e){}if(!T[L])L='es';
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-const G=document.getElementById('gdlg');let cur=-1;
-function fillGuide(i){const g=(C.guide||[])[i];if(!g)return;const t=T[L];cur=i;
-  document.getElementById('gTitle').innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${txt(g[L][0])}`;
-  document.getElementById('gClose').textContent=t.close;
-  const paras=(g.more?.[L]||[g[L][1]]).map(p=>`<p>${txt(p)}</p>`).join('');
-  const lk=(g.links||[]).filter(l=>safe(l.url)).concat(safe(g.link)?[{es:'Más información',en:'More information',url:g.link}]:[]);
-  document.getElementById('gBody').innerHTML=paras+(lk.length?`<h3 style="font-size:18px;margin-top:22px">${t.usefulLinks}</h3><div class="links">${lk.map(l=>`<a class="btn line" href="${esc(l.url)}" target="_blank" rel="noopener" style="justify-content:flex-start">${esc(l[L]||l.url)} ↗</a>`).join('')}</div>`:'');}
-function openGuide(i){fillGuide(i);if(!G.open)G.showModal();G.scrollTop=0;history.replaceState(null,'','#guia-'+(i+1))}
-function closeGuide(){if(G.open)G.close()}
-G.addEventListener('close',()=>{cur=-1;if(/^#guia-\d+$/.test(location.hash))history.replaceState(null,'','#guia');const b=document.querySelector(`.gcard[data-g="${G.dataset.last}"]`);b&&b.focus()});
-G.addEventListener('click',e=>{if(e.target===G)closeGuide()});
-document.getElementById('gClose').addEventListener('click',closeGuide);
-document.getElementById('guide').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(b){G.dataset.last=b.dataset.g;openGuide(+b.dataset.g)}});
 function render(){
   const t=T[L];document.documentElement.lang=L;document.getElementById('lang').textContent=L==='es'?'EN':'ES';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
@@ -207,8 +184,7 @@ function render(){
   const cols=['var(--blue)','var(--red)','#b38f00','#0d1b3a'];
   document.getElementById('board').innerHTML=(C.board||[]).map((p,i)=>{const ini=/^TODO/.test(p.name)?'?':p.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('');
     const ph=photo(p.photo);return `<div class="person">${ph?`<img class="av" src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="av" style="background:${cols[i%4]}">${esc(ini)}</div>`}<h3>${txt(p.name)}</h3><div style="font-weight:600;color:var(--red)">${txt(p.role?.[L])}</div><div class="muted">${esc([p.major,p.year?.[L],p.from].filter(Boolean).join(' · '))}</div></div>`}).join('');
-  document.getElementById('guide').innerHTML=(C.guide||[]).map((g,i)=>`<button type="button" class="gcard" data-g="${i}" aria-haspopup="dialog"><h3><span>${String(i+1).padStart(2,'0')}</span>${txt(g[L][0])}</h3><p style="margin:0">${txt(g[L][1])}</p><b class="more">${t.readMore} →</b></button>`).join('');
-  if(G.open)fillGuide(cur);
+  document.getElementById('guide').innerHTML=(C.guide||[]).map((g,i)=>`<a class="gcard" href="guide.html?t=${encodeURIComponent(g.id||String(i+1))}"><h3><span>${String(i+1).padStart(2,'0')}</span>${txt(g[L][0])}</h3><p style="margin:0">${txt(g[L][1])}</p><b class="more">${t.readMore} →</b></a>`).join('');
   const lk=C.links||{};document.getElementById('links').innerHTML=[['engage',t.engage],['instagram',t.ig],['whatsapp',t.wa]].filter(([k])=>safe(lk[k])).map(([k,l])=>`<a class="btn line" href="${esc(lk[k])}" style="justify-content:flex-start">${l} →</a>`).join('')+(lk.email?`<div>${t.mail}: <b>${esc(lk.email)}</b></div>`:'');
   document.getElementById('foot').innerHTML=lk.email?esc(lk.email):'';
   const ys=document.getElementById('yearSel'),cur=ys.selectedIndex;ys.innerHTML=t.years.map(y=>`<option>${esc(y)}</option>`).join('');ys.selectedIndex=Math.max(0,cur);
@@ -224,7 +200,7 @@ F.addEventListener('submit',async e=>{
     if(j.ok){M.className='msg ok';M.textContent=j.duplicate?t.dup:t.ok;F.reset()}else{M.className='msg err';M.textContent=j.error==='gt_only'?t.gtOnly:t.err}}catch(err){M.className='msg err';M.textContent=t.err}
 });
 render();
-{const m=location.hash.match(/^#guia-(\d+)$/);if(m&&(C.guide||[])[m[1]-1]){G.dataset.last=m[1]-1;openGuide(m[1]-1)}}
+{const m=location.hash.match(/^#guia-(\d+)$/);if(m)location.replace('guide.html?t='+m[1])} // old shared links
 }
 </script>
 </body>

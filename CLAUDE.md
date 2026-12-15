@@ -5,7 +5,7 @@ Website for COLTECH (Colombians at Georgia Tech), a student org founded by Danie
 ## Architecture
 - `site/`: a static site hosted on GitHub Pages. No build step and no framework: plain HTML, CSS and JS.
   - `config.js`: the **only** file officers edit (texts, events, board, links). Keep it that way. Content belongs here, not in the HTML.
-  - `index.html` is the public page, `checkin.html` is the QR check-in page, `officers.html` holds event creation and the dashboard.
+  - `index.html` is the public page, `guide.html?t=<id>` is one page per newcomer-guide topic (built from `guide` in config.js), `checkin.html` is the QR check-in page, `officers.html` holds event creation and the dashboard.
 - `apps-script/Code.gs`: the backend, a Google Apps Script bound to COLTECH's Google Sheet (tabs Members, Events, Attendance). The site POSTs JSON as `text/plain` to avoid CORS preflight.
 
 ## Rules

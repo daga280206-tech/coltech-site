@@ -48,13 +48,15 @@ window.COLTECH = {
     { name: "Silvana Aristizabal", role: { es: "Secretaria", en: "Secretary" }, major: "Biomedical Engineering", year: { es: "3er año", en: "3rd year" }, from: "Cartagena" }
   ],
 
-  // Guide for incoming Colombian students. Each card opens a detail view.
-  //   es/en: [title, short summary shown on the card]
-  //   more:  paragraphs shown when the card is opened (one string per paragraph)
+  // Guide for incoming Colombian students. Each card opens its own page: guide.html?t=<id>
+  //   id:    short name used in the page link (lowercase, no spaces; don't change it once shared)
+  //   es/en: [title, short summary shown on the card and at the top of the page]
+  //   more:  paragraphs shown on the topic page (one string per paragraph)
   //   links: buttons at the bottom of the detail view (https:// only)
   // Immigration and work rules change: always point people to OIE for the official answer.
   guide: [
     {
+      id: "antes-de-llegar",
       es: ["Antes de llegar", "Documentos, visa y orientación: lo que la Office of International Education (OIE) te pedirá antes de viajar."],
       en: ["Before you arrive", "Documents, visa and orientation: what the Office of International Education (OIE) will ask of you before you travel."],
       more: {
@@ -74,6 +76,7 @@ window.COLTECH = {
       links: [ { es: "Office of International Education", en: "Office of International Education", url: "https://oie.gatech.edu/" } ]
     },
     {
+      id: "vivienda",
       es: ["Vivienda", "Residencias del campus vs. apartamentos cerca: cuándo empezar a buscar y qué tener en cuenta."],
       en: ["Housing", "On-campus housing vs. apartments nearby: when to start looking and what to consider."],
       more: {
@@ -93,6 +96,7 @@ window.COLTECH = {
       links: [ { es: "Georgia Tech Housing", en: "Georgia Tech Housing", url: "https://housing.gatech.edu/" } ]
     },
     {
+      id: "banco-y-celular",
       es: ["Banco y celular", "Cómo abrir una cuenta sin historial de crédito y escoger un plan de celular."],
       en: ["Bank and phone", "How to open an account without credit history and pick a phone plan."],
       more: {
@@ -112,6 +116,7 @@ window.COLTECH = {
       links: []
     },
     {
+      id: "transporte",
       es: ["Moverse en Atlanta", "Stinger, MARTA, bici y cuándo vale la pena tener carro."],
       en: ["Getting around Atlanta", "Stinger, MARTA, bikes, and when a car is worth it."],
       more: {
@@ -134,6 +139,7 @@ window.COLTECH = {
       ]
     },
     {
+      id: "sabor-a-colombia",
       es: ["Sabor a Colombia", "Restaurantes, panaderías y tiendas colombianas en Atlanta."],
       en: ["A taste of Colombia", "Colombian restaurants, bakeries and stores in Atlanta."],
       more: {
@@ -151,6 +157,7 @@ window.COLTECH = {
       links: []
     },
     {
+      id: "trabajo-y-practicas",
       es: ["Trabajo y prácticas", "Dónde buscar co-ops e internships. Antes de trabajar, consulta siempre con OIE."],
       en: ["Jobs and internships", "Where to find co-ops and internships. Always check with OIE before you work."],
       more: {
