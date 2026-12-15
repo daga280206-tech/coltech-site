@@ -30,8 +30,10 @@ Use a COLTECH Google account, not a personal one, so the next board inherits it.
 Open `site/config.js` and paste the URL into `scriptUrl: ""`. Fill in links, mission, events and board while you're there. Anything starting with `TODO` shows as a highlighted placeholder until you replace it.
 
 ### 4. Publish the site (GitHub Pages, free)
-1. Create a GitHub repo (e.g. `coltech-site`) and upload the contents of the `site/` folder to it.
-2. Go to **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+The live repo is https://github.com/daga280206-tech/coltech-site and the site is at https://daga280206-tech.github.io/coltech-site/.
+
+1. Push this whole folder to a GitHub repo (e.g. `coltech-site`).
+2. Go to **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` publishes the `site/` folder on every push to `main`, so there's nothing else to do.
 3. Your site will be at `https://<user>.github.io/coltech-site/`. You can add a custom domain later.
 
 ### 5. Test it
@@ -46,7 +48,22 @@ Open `officers.html`, create the event, and print or display the QR. Members sca
 ## Changing things
 - **New event on the public site:** add it to `events` in `config.js`. Events with past dates hide themselves.
 - **New board:** edit `board` in `config.js`, then run `rotateAdminKey` in Apps Script and share the new key.
-- **Backend code changes:** after editing `Code.gs`, go to **Deploy → Manage deployments → Edit → Version: New version**. This keeps the same URL.
+- **Backend code changes:** after editing `Code.gs`, go to **Deploy → Manage deployments → Edit → Version: New version**. This keeps the same URL. Or use clasp (below).
+
+## Backend changes with clasp (optional, for whoever codes)
+The Sheet and script belong to the COLTECH Google account. `.clasp.json` links `apps-script/` to that script, so you can edit `Code.gs` here and push it from a terminal instead of pasting into the editor.
+
+One-time setup on a new computer:
+1. Install Node.js, then run `npm install -g @google/clasp`.
+2. While signed in to the COLTECH account, turn on **Google Apps Script API** at https://script.google.com/home/usersettings.
+3. Run `clasp login` and sign in as the COLTECH account.
+
+Each change, from this folder:
+1. Test first on a copy of the Sheet (see CLAUDE.md).
+2. `clasp push` uploads `Code.gs` and `appsscript.json`. The live site doesn't use the new code yet.
+3. `clasp update-deployment AKfycbwzUarlqHi0UClJt4zYzFK1OOmCZniuURW-9h-NC80UR0epWn8o0tsBJ2LuVZreVNvISw -d "what changed"` makes the live site use it. The URL stays the same.
+
+Use `clasp list-deployments` if you ever need the ID again (it's the one that isn't `@HEAD`).
 
 ## Security notes
 - Only aggregate numbers leave the Sheet through the website. Names and emails are visible only to people the Sheet is shared with.

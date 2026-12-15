@@ -5,7 +5,7 @@
 */
 window.COLTECH = {
   // Paste the Apps Script web-app URL here after deploying it (see README.md, step 3).
-  scriptUrl: "",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbwzUarlqHi0UClJt4zYzFK1OOmCZniuURW-9h-NC80UR0epWn8o0tsBJ2LuVZreVNvISw/exec",
 
   // Only accept @gatech.edu emails on the join and check-in forms.
   requireGtEmail: true,
