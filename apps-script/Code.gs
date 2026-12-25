@@ -77,7 +77,7 @@ function engageEvents() {
     if (r.getResponseCode() !== 200) return { ok: false, error: 'engage_' + r.getResponseCode() };
     res = engageMap(JSON.parse(r.getContentText()), new Date());
   } catch (err) {
-    return { ok: false, error: 'engage_unreachable' };
+    return { ok: false, error: 'engage_unreachable', detail: String(err).slice(0, 200) };
   }
   cache.put('engage', JSON.stringify(res), ENGAGE_CACHE_MINUTES * 60);
   return res;
