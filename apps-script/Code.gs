@@ -83,6 +83,14 @@ function engageEvents() {
   return res;
 }
 
+/** Run once from the editor (as the COLTECH account) to grant the script permission to read Engage.
+ *  Unlike engageEvents(), errors here are not hidden, so Google shows its Allow prompt. */
+function authorizeEngage() {
+  const r = UrlFetchApp.fetch('https://gatech.campuslabs.com/engage/api/discovery/organization/bykey/coltech');
+  Logger.log('Engage reachable: HTTP ' + r.getResponseCode());
+  CacheService.getScriptCache().remove('engage');
+}
+
 /** Keeps only what the site shows: public events, upcoming first, then the 3 most recent past ones. */
 function engageMap(json, now) {
   const plain = function (h) {
