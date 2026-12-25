@@ -22,7 +22,7 @@ window.COLTECH = {
     en: "COLTECH, the Association of Colombians at Georgia Tech, is a welcoming community where Colombian students connect, support each other academically and socially, and find professional opportunities in the U.S., Colombia or anywhere in the world. We bring Colombian culture to campus and support Colombian communities in vulnerable situations."
   },
 
-  stats: [ // Numbers for the hero. Leave value "" to hide one.
+  stats: [ // Numbers for the hero. Leave value "" to hide one (all hidden for now, until we know the roster).
     { value: "", es: "miembros", en: "members" },
     { value: "", es: "eventos este año", en: "events this year" },
     { value: "", es: "carreras representadas", en: "majors represented" }
@@ -36,8 +36,10 @@ window.COLTECH = {
     { es: ["Impacto social", "Apoyamos a comunidades colombianas en situación vulnerable."], en: ["Giving back", "We support Colombian communities in vulnerable and underprivileged situations."] }
   ],
 
+  // Events you publish on GT Engage (public and approved) show up on the site by themselves,
+  // with recent ones shown as photos. Only add an event here if it is NOT on Engage.
+  // Example: { date: "2027-02-14", place: "Student Center", es: "Nombre en español", en: "Name in English" }
   events: [ // date as YYYY-MM-DD. Past events hide automatically.
-    { date: "TODO", place: "TODO", es: "TODO: Nombre del próximo evento", en: "TODO: Next event name" }
   ],
 
   board: [ // year and photo are optional; from = hometown. Photos go in site/board/ (square, about 480x480).

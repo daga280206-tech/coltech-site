@@ -1,12 +1,15 @@
 /**
  * COLTECH backend — Google Apps Script bound to the COLTECH Google Sheet.
- * Handles: join form, event creation (officers), QR check-in, officer stats.
+ * Handles: join form, event creation (officers), QR check-in, officer stats,
+ *   and the public list of COLTECH's events on GT Engage (GET ?action=engage).
  * Setup: see README.md. Run setup() once, then Deploy > New deployment > Web app
  *   (Execute as: Me, Who has access: Anyone).
  */
 
 const REQUIRE_GT_EMAIL = true;      // keep in sync with config.js
 const CHECKIN_WINDOW_HOURS = 30;    // check-in accepted from 6 h before the event day until the end of the next day
+const ENGAGE_ORG_ID = 433498;       // COLTECH's organization id on gatech.campuslabs.com/engage
+const ENGAGE_CACHE_MINUTES = 30;    // how often the site's event list is refreshed from Engage
 
 const SHEETS = {
   Members:    ['timestamp', 'name', 'email', 'major', 'year', 'hometown', 'interests'],
@@ -53,7 +56,59 @@ function doPost(e) {
   }
 }
 
-function doGet() { return out({ ok: true, service: 'COLTECH' }); }
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'engage') return out(engageEvents());
+  return out({ ok: true, service: 'COLTECH' });
+}
+
+/* ---------- GT Engage events (public data, read-only) ----------
+ * Reads COLTECH's public, approved events from the search Engage's own website uses.
+ * It isn't an official API, so if Engage changes it this returns ok:false and the site
+ * simply shows the events from config.js. Results are cached for ENGAGE_CACHE_MINUTES. */
+function engageEvents() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('engage');
+  if (hit) return JSON.parse(hit);
+  const base = 'https://gatech.campuslabs.com/engage/api/discovery/event/search?status=Approved&organizationIds=' + ENGAGE_ORG_ID;
+  const since = new Date(Date.now() - 365 * 864e5).toISOString();
+  let res;
+  try {
+    const r = UrlFetchApp.fetch(base + '&take=30&orderByField=endsOn&orderByDirection=descending&endsAfter=' + encodeURIComponent(since), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return { ok: false, error: 'engage_' + r.getResponseCode() };
+    res = engageMap(JSON.parse(r.getContentText()), new Date());
+  } catch (err) {
+    return { ok: false, error: 'engage_unreachable' };
+  }
+  cache.put('engage', JSON.stringify(res), ENGAGE_CACHE_MINUTES * 60);
+  return res;
+}
+
+/** Keeps only what the site shows: public events, upcoming first, then the 3 most recent past ones. */
+function engageMap(json, now) {
+  const plain = function (h) {
+    return String(h || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'")
+      .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
+      .replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); })
+      .replace(/&([a-zA-Z])(acute|tilde|uml|grave);/g, function (m, c, k) { return (c + { acute: '\u0301', tilde: '\u0303', uml: '\u0308', grave: '\u0300' }[k]).normalize('NFC'); })
+      .replace(/&iexcl;/g, '¡').replace(/&iquest;/g, '¿').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  };
+  const list = (json.value || []).filter(function (v) { return v.visibility === 'Public' && v.id && v.startsOn; }).map(function (v) {
+    const d = plain(v.description);
+    return {
+      id: v.id, name: plain(v.name).slice(0, 140), start: v.startsOn, end: v.endsOn || v.startsOn,
+      place: plain(v.location).slice(0, 120),
+      about: d.length > 220 ? d.slice(0, 217).replace(/\s+\S*$/, '') + '…' : d,
+      image: v.imagePath ? 'https://se-images.campuslabs.com/clink/images/' + encodeURIComponent(v.imagePath) + '?preset=med-w' : '',
+      url: 'https://gatech.campuslabs.com/engage/event/' + v.id
+    };
+  });
+  const t = now.getTime();
+  const upcoming = list.filter(function (v) { return new Date(v.end).getTime() >= t; })
+    .sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  const past = list.filter(function (v) { return new Date(v.end).getTime() < t; })
+    .sort(function (a, b) { return a.start > b.start ? -1 : 1; }).slice(0, 3);
+  return { ok: true, upcoming: upcoming, past: past, updated: now.toISOString() };
+}
 
 /* ---------- helpers ---------- */
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
