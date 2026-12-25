@@ -36,8 +36,27 @@
 
 .gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;padding:56px 20px 64px}
 @media(max-width:900px){.gbody{grid-template-columns:1fr;gap:32px}}
-.gtext p{font-size:18px;line-height:1.75;margin:0 0 22px;max-width:40em}
-.gtext p:first-child{font-size:21px;line-height:1.6}
+.gtext p,.gtext li{font-size:18px;line-height:1.75;max-width:40em}
+.gtext p{margin:0 0 22px}
+.gtext>p:first-child{font-size:21px;line-height:1.6}
+.gtext h2{font-size:clamp(24px,3vw,30px);margin:40px 0 14px}
+.gtext h2:first-child{margin-top:0}
+.gtext ul{margin:0 0 24px;padding-left:1.3em}
+.gtext li{margin-bottom:10px}
+.gtext li::marker{color:var(--red)}
+.checked{display:inline-block;margin-top:18px;font-size:14px;color:#ffffffcc;border:1px solid #ffffff55;border-radius:999px;padding:4px 12px}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:8px 0 28px}
+.place{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.place h3{font-size:19px}
+.place .area{color:var(--red);font-weight:600;font-size:14px}
+.place .hours{font-size:15px}
+.place .hours b{font-weight:600}
+.place p{margin:0;font-size:15px;color:var(--mute)}
+.place .addr{font-size:14px}
+.place .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+.place .acts a{color:var(--blue)}
+:root[data-theme=dark] .place .acts a{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .place .acts a{color:var(--sun)}}
 .side{display:grid;gap:18px;align-content:start}
 .box{background:var(--card);border-radius:20px;padding:22px;border:1.5px solid var(--line)}
 .box h2{font-size:20px;margin-bottom:12px}
@@ -84,12 +103,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const C=window.COLTECH||{};
 const T={
- es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',guide:'Guía del colombiano en Georgia Tech',back:'Volver a la guía',of:'de',links:'Enlaces útiles',oieT:'Fuente oficial',oie:'Para visas, estatus migratorio y permisos de trabajo, la fuente oficial siempre es la Office of International Education (OIE) de Georgia Tech. Esta guía es una ayuda entre estudiantes, no asesoría oficial.',oieBtn:'Office of International Education',ask:'¿Tienes una pregunta o un consejo para agregar?',write:'Escríbenos',prev:'Anterior',next:'Siguiente',all:'Todos los temas',notFound:'No encontramos ese tema de la guía.',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
- en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',guide:'A Colombian’s guide to Georgia Tech',back:'Back to the guide',of:'of',links:'Useful links',oieT:'Official source',oie:'For visas, immigration status and work permission, the official source is always Georgia Tech’s Office of International Education (OIE). This guide is help from fellow students, not official advice.',oieBtn:'Office of International Education',ask:'Have a question or a tip to add?',write:'Write to us',prev:'Previous',next:'Next',all:'All topics',notFound:'We couldn’t find that guide topic.',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
+ es:{nMission:'Quiénes somos',nEvents:'Eventos',nBoard:'Junta',nGuide:'Guía',nJoin:'Únete',guide:'Guía del colombiano en Georgia Tech',back:'Volver a la guía',of:'de',links:'Fuentes y enlaces',checked:'Información revisada en',hours:'Horario',directions:'Cómo llegar',site:'Sitio web',months:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],oieT:'Fuente oficial',oie:'Para visas, estatus migratorio y permisos de trabajo, la fuente oficial siempre es la Office of International Education (OIE) de Georgia Tech. Esta guía es una ayuda entre estudiantes, no asesoría oficial.',oieBtn:'Office of International Education',ask:'¿Tienes una pregunta o un consejo para agregar?',write:'Escríbenos',prev:'Anterior',next:'Siguiente',all:'Todos los temas',notFound:'No encontramos ese tema de la guía.',rso:'Organización estudiantil registrada (RSO) en Georgia Tech. No forma parte del Instituto.'},
+ en:{nMission:'About',nEvents:'Events',nBoard:'Board',nGuide:'Guide',nJoin:'Join',guide:'A Colombian’s guide to Georgia Tech',back:'Back to the guide',of:'of',links:'Sources and links',checked:'Information checked in',hours:'Hours',directions:'Directions',site:'Website',months:['January','February','March','April','May','June','July','August','September','October','November','December'],oieT:'Official source',oie:'For visas, immigration status and work permission, the official source is always Georgia Tech’s Office of International Education (OIE). This guide is help from fellow students, not official advice.',oieBtn:'Office of International Education',ask:'Have a question or a tip to add?',write:'Write to us',prev:'Previous',next:'Next',all:'All topics',notFound:'We couldn’t find that guide topic.',rso:'A Registered Student Organization at Georgia Tech, not part of the Institute itself.'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=v=>{v=String(v??'');return /^TODO/.test(v)?`<span class="todo">${esc(v.replace(/^TODO:?\s*/,'')||'…')}</span>`:esc(v)};
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
+function body(list,extra){let h='',ul=false,put=!extra;list.forEach((raw,k)=>{const p=String(raw??'');const li=/^- /.test(p);
+  if(!put&&k>0&&/^## /.test(p)){if(ul){h+='</ul>';ul=false}h+=extra;put=true}
+  if(li&&!ul){h+='<ul>';ul=true}if(!li&&ul){h+='</ul>';ul=false}
+  if(li)h+=`<li>${txt(p.slice(2))}</li>`;else if(/^## /.test(p))h+=`<h2>${txt(p.slice(3))}</h2>`;else h+=`<p>${txt(p)}</p>`});
+  return h+(ul?'</ul>':'')+(put?'':extra)} // place cards go before the second section heading
 const plain=v=>String(v??'').replace(/^TODO:?\s*/,'');
 let L='es';try{L=localStorage.getItem('coltech-lang')||(navigator.language||'es').slice(0,2)}catch(e){}if(!T[L])L='es';
 
@@ -107,7 +131,11 @@ function render(){
   const P=document.getElementById('page');
   if(!g){document.title='COLTECH';P.innerHTML=`<section class="ghero"><div class="wrap"><a class="back" href="index.html#guia">← ${t.back}</a><h1>${t.notFound}</h1></div></section>`;return}
   document.title=plain(g[L][0])+' · '+t.guide+' · COLTECH';
-  const paras=(g.more?.[L]||[g[L][1]]).map(p=>`<p>${txt(p)}</p>`).join('');
+  const pl=(g.places||[]).map(x=>{const q=encodeURIComponent(x.name+', '+x.address);
+    return `<article class="place"><h3>${txt(x.name)}</h3>${x.area?.[L]?`<div class="area">${txt(x.area[L])}</div>`:''}${x.hours?.[L]?`<div class="hours"><b>${t.hours}:</b> ${txt(x.hours[L])}</div>`:''}${x.about?.[L]?`<p>${txt(x.about[L])}</p>`:''}<div class="addr muted">${esc(x.address)}</div><div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t.directions} ↗</a>${safe(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${t.site} ↗</a>`:''}</div></article>`}).join('');
+  const places=pl?`<h2>${txt(g.placesTitle?.[L]||t.links)}</h2><div class="places">${pl}</div>`:'';
+  const paras=body(g.more?.[L]||[g[L][1]],places);
+  const ck=/^(\d{4})-(\d{2})$/.exec(g.checked||'');const checked=ck?`<div class="checked">${t.checked} ${t.months[+ck[2]-1]} ${L==='es'?'de ':''}${ck[1]}</div>`:'';
   const lk=(g.links||[]).filter(l=>safe(l.url)).concat(safe(g.link)?[{es:'Más información',en:'More information',url:g.link}]:[]);
   const prev=i>0?`<a class="prev" href="${href(i-1)}"><small>← ${t.prev}</small><b>${txt(G[i-1][L][0])}</b></a>`:'<span></span>';
   const next=i<G.length-1?`<a class="next" href="${href(i+1)}"><small>${t.next} →</small><b>${txt(G[i+1][L][0])}</b></a>`:'<span></span>';
@@ -117,6 +145,7 @@ function render(){
     <div class="num" aria-hidden="true">${n(i)}<small>${t.of} ${n(G.length-1)}</small></div>
     <h1>${txt(g[L][0])}</h1>
     <p class="lead">${txt(g[L][1])}</p>
+    ${checked}
   </div></section>
   <div class="stripe"></div>
   <div class="wrap gbody">
